@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Control LED",
+  "version": "1.3.0",
+  "description": "Controla tus luces LED por Bluetooth y cambia el diseño de las páginas web (modo oscuro).",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Control LED",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "design-settings.js",
+        "darkmode.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "host_permissions": [
+    "https://api.anthropic.com/*"
+  ]
+}

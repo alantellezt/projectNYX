@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diseño de páginas web</title>
+<link rel="stylesheet" href="design.css">
+<style id="previewCss"></style>
+</head>
+<body>
+<main class="wrap">
+    <header class="top">
+        <h1>🎨 Diseño de páginas web</h1>
+        <p>Elige un diseño, crea el tuyo y decide en qué sitios se usa cada uno. Los cambios se guardan solos y se aplican al instante en las pestañas abiertas.</p>
+    </header>
+
+    <section class="layout">
+        <!-- ============ Izquierda: editor del diseño ============ -->
+        <div class="panel">
+            <label class="switch-row big">
+                <span>Aplicar a las páginas web</span>
+                <span class="switch"><input type="checkbox" id="enabled"><span class="track"></span></span>
+            </label>
+
+            <div id="controls">
+                <div class="editor-head">
+                    <label for="designName">Diseño en edición</label>
+                    <input type="text" id="designName" maxlength="40" autocomplete="off">
+                    <p class="hint" id="designTag"></p>
+                </div>
+
+                <div class="seg" role="group" aria-label="Modo del diseño">
+                    <button type="button" class="segbtn" id="modeFilter" data-mode="filter">Filtro</button>
+                    <button type="button" class="segbtn" id="modeColors" data-mode="colors">Colores</button>
+                </div>
+                <p class="hint" id="modeHint"></p>
+
+                <div id="filterControls" class="stack">
+                <label class="switch-row">
+                    <span>Modo oscuro</span>
+                    <span class="switch"><input type="checkbox" id="dark"><span class="track"></span></span>
+                </label>
+
+                <div class="row"><label for="brightness">Brillo <span id="v-brightness"></span></label><input type="range" id="brightness" min="50" max="150"></div>
+                <div class="row"><label for="contrast">Contraste <span id="v-contrast"></span></label><input type="range" id="contrast" min="50" max="150"></div>
+                <div class="row"><label for="soft">Suavizar negro y blanco <span id="v-soft"></span></label><input type="range" id="soft" min="0" max="40"><p class="hint">Evita el negro puro y el blanco puro en modo oscuro. Más alto = fondo más gris.</p></div>
+                <div class="row"><label for="sepia">Tono cálido <span id="v-sepia"></span></label><input type="range" id="sepia" min="0" max="100"></div>
+                <div class="row"><label for="grayscale">Escala de grises <span id="v-grayscale"></span></label><input type="range" id="grayscale" min="0" max="100"></div>
+
+                <label class="switch-row">
+                    <span>Mantener imágenes y videos con sus colores<small>Solo en modo oscuro.</small></span>
+                    <span class="switch"><input type="checkbox" id="keepMedia"><span class="track"></span></span>
+                </label>
+                <label class="switch-row">
+                    <span>No oscurecer páginas que ya son oscuras<small>Evita que una página oscura se vuelva clara.</small></span>
+                    <span class="switch"><input type="checkbox" id="skipDarkSites"><span class="track"></span></span>
+                </label>
+                </div>
+
+                <div id="colorControls" class="stack" hidden>
+                    <div class="chips" id="slotChips" role="group" aria-label="Color a editar"></div>
+                    <div id="slotPicker"></div>
+                    <div class="hexrow">
+                        <label for="hexInput">Código del color</label>
+                        <input type="text" id="hexInput" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#00e5ff">
+                    </div>
+                    <p class="msg" id="contrastWarn"></p>
+                    <div class="row"><label for="glow">Resplandor neón <span id="v-glow"></span></label><input type="range" id="glow" min="0" max="100"><p class="hint">Brillo alrededor de enlaces, títulos y botones, con el color de acento.</p></div>
+                </div>
+
+                <button class="btn" id="reset">Restablecer este diseño</button>
+            </div>
+        </div>
+
+        <!-- ============ Derecha: vista previa, diseños y sitios ============ -->
+        <div class="right">
+            <div class="preview">
+                <h2>Vista previa</h2>
+                <div class="cards">
+                    <div><p class="cap">Original</p><div class="mock" id="mockBefore"></div></div>
+                    <div><p class="cap" id="afterCap">Con tu diseño</p><div class="mock" id="mockAfter"></div></div>
+                </div>
+            </div>
+
+            <div class="panel designs">
+                <h2>Diseños</h2>
+                <div class="tabs" role="tablist">
+                    <button class="tab" role="tab" data-tab="presets">Prediseñados</button>
+                    <button class="tab" role="tab" data-tab="mine">Crear diseño</button>
+                    <button class="tab" role="tab" data-tab="ai">Crear con IA</button>
+                </div>
+                <p class="note" id="note" aria-live="polite"></p>
+
+                <div class="tabpane" id="pane-presets"><div class="grid" id="gridPresets"></div></div>
+
+                <div class="tabpane" id="pane-mine">
+                    <div class="toolbar">
+                        <button class="btn primary" id="newDesign">+ Crear diseño</button>
+                        <span class="hint">Se crea con los valores del diseño que estás editando. Cambia el modo a «Colores» (a la izquierda) para elegir tu propia paleta: neón, gamer, terminal…</span>
+                    </div>
+                    <div class="grid" id="gridMine"></div>
+                </div>
+
+                <div class="tabpane" id="pane-ai">
+                    <label for="aiPrompt" class="lbl2">Describe cómo quieres que se vea</label>
+                    <textarea id="aiPrompt" rows="3" maxlength="600" placeholder="Ej.: oscuro y cálido para leer de noche, sin negro puro"></textarea>
+                    <div class="toolbar">
+                        <button class="btn primary" id="aiGenerate">✨ Generar diseño</button>
+                    </div>
+                    <p class="note" id="aiStatus" aria-live="polite"></p>
+                    <details id="aiKeyBox">
+                        <summary>Clave de API de Anthropic</summary>
+                        <p class="hint">La IA usa tu propia clave. Se guarda solo en este navegador y lo único que se envía es la descripción que escribes arriba. Puedes crear una en console.anthropic.com.</p>
+                        <div class="add-row">
+                            <input type="password" id="aiKey" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
+                            <button class="btn" id="aiKeySave">Guardar</button>
+                            <button class="btn" id="aiKeyRemove">Quitar</button>
+                        </div>
+                        <p class="hint" id="aiKeyState"></p>
+                    </details>
+                </div>
+            </div>
+
+            <div class="panel sites">
+                <h2>Diseño por sitio</h2>
+                <p class="hint">Elige qué diseño usa cada sitio. Los demás usan el diseño predeterminado. El dominio incluye sus subdominios.</p>
+                <div class="row inline">
+                    <label for="defaultSel">Todos los demás sitios</label>
+                    <select id="defaultSel"></select>
+                </div>
+                <div class="add-row">
+                    <input type="text" id="siteInput" placeholder="youtube.com" autocomplete="off">
+                    <select id="siteDesignSel"></select>
+                    <button class="btn primary" id="addSite">Asignar</button>
+                </div>
+                <p class="msg" id="siteMsg"></p>
+                <ul class="sites-list" id="siteList"></ul>
+            </div>
+        </div>
+    </section>
+</main>
+<script src="../design-settings.js"></script>
+<script src="ai.js"></script>
+<script src="../popup-led-stub.js"></script>
+<script src="../color-picker.js"></script>
+<script src="design.js"></script>
+</body>
+</html>

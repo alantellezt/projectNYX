@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Control LED</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="popup">
+    <header>
+        <h1>✦ Control LED</h1>
+    </header>
+
+    <h2 class="sec">Luces</h2>
+    <p id="status" class="status">Buscando la página de control…</p>
+
+    <div class="grid2">
+        <button class="pbtn" id="btnColor">
+            <span class="pbtn-swatch" id="colorSwatch"></span>
+            <span class="pbtn-label">Color</span>
+        </button>
+        <button class="pbtn" id="btnPower">
+            <span class="pbtn-icon">⏻</span>
+            <span class="pbtn-label">Encender / Apagar</span>
+        </button>
+        <button class="pbtn" id="btnAmbient">
+            <span class="pbtn-icon">🖥️</span>
+            <span class="pbtn-label">Efecto de pantalla</span>
+        </button>
+        <button class="pbtn" id="btnOpen">
+            <span class="pbtn-icon">⛶</span>
+            <span class="pbtn-label">Página completa</span>
+        </button>
+    </div>
+
+    <div id="colorPanel" class="color-panel hidden">
+        <div id="miniColor"></div>
+    </div>
+
+    <p id="hint" class="hint hidden">Abre la página completa y conecta al menos un dispositivo para usar estos controles.</p>
+
+    <h2 class="sec">Páginas web</h2>
+    <div class="grid2">
+        <button class="pbtn" id="btnDark">
+            <span class="pbtn-icon">🌙</span>
+            <span class="pbtn-label">Modo oscuro</span>
+            <span class="pbtn-sub" id="darkState">…</span>
+        </button>
+        <button class="pbtn" id="btnDesign">
+            <span class="pbtn-icon">🎨</span>
+            <span class="pbtn-label">Personalizar diseño</span>
+        </button>
+    </div>
+</div>
+<script src="popup-led-stub.js"></script>
+<script src="color-picker.js"></script>
+<script src="design-settings.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
